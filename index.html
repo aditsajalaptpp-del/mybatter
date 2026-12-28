@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10101b">
+  <title>MyBetter — Your Personal Growth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="logo">My<span>Better.</span></div>
+    <p class="tagline">BECOME YOUR BEST SELF</p>
+
+    <p class="nav-label">MENU UTAMA</p>
+
+    <nav>
+      <button class="nav-btn active" data-page="dashboard">⌂ <span>Beranda</span></button>
+      <button class="nav-btn" data-page="challenge">⚡ <span>Tantangan</span></button>
+      <button class="nav-btn" data-page="learning">📚 <span>Akademi Belajar</span></button>
+      <button class="nav-btn" data-page="pmo">♡ <span>Recovery</span></button>
+      <button class="nav-btn" data-page="companion">✧ <span>AI Companion</span></button>
+      <button class="nav-btn" data-page="journal">✎ <span>Jurnal Pribadi</span></button>
+      <button class="nav-btn" data-page="transform">📸 <span>Transformation</span></button>
+      <button class="nav-btn" data-page="rewards">🏆 <span>XP & Hadiah</span></button>
+      <button class="nav-btn" data-page="stats">▥ <span>Statistik</span></button>
+    </nav>
+
+    <div class="profile">
+      <div class="avatar">M</div>
+      <div>
+        <b>My Journey</b>
+        <small>Personal Account</small>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <small id="today"></small>
+        <h2 id="pageTitle">Beranda</h2>
+      </div>
+      <div class="xp-badge">⚡ <span id="xpTop">0 XP</span></div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="page active">
+
+      <div class="hero">
+        <div class="hero-content">
+          <span class="eyebrow">YOUR PERSONAL GROWTH JOURNEY</span>
+          <h1>Versi terbaik dirimu<br>dimulai <span>hari ini.</span></h1>
+          <p>Jangan menunggu sempurna untuk memulai. Ambil satu langkah kecil hari ini.</p>
+          <button class="primary-btn" data-go="challenge">Mulai perjalanan →</button>
+        </div>
+        <div class="hero-symbol">✦</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <span>⚡</span>
+          <div class="number" id="xpStat">0</div>
+          <small>Total XP</small>
+        </div>
+        <div class="stat-card">
+          <span>🔥</span>
+          <div class="number" id="streakStat">0</div>
+          <small>Hari konsisten</small>
+        </div>
+        <div class="stat-card">
+          <span>📚</span>
+          <div class="number" id="lessonStat">0</div>
+          <small>Pelajaran selesai</small>
+        </div>
+        <div class="stat-card">
+          <span>📸</span>
+          <div class="number" id="photoStat">0</div>
+          <small>Foto perjalanan</small>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <h2>Ruang perkembanganmu</h2>
+          <p>Bangun kebiasaan baik sedikit demi sedikit.</p>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <div class="panel">
+          <h3>🎯 Fokus hari ini</h3>
+          <div id="dashboardTasks"></div>
+          <button class="secondary-btn" data-go="challenge">Lihat semua tantangan</button>
+        </div>
+
+        <div class="panel">
+          <h3>🚀 Perjalanan belajar</h3>
+          <p class="muted">Kemajuan akademi komputer kamu.</p>
+          <div class="progress"><span id="mainProgress"></span></div>
+          <b id="progressText">0% selesai</b>
+          <div class="motivation">
+            "Konsistensi kecil menghasilkan perubahan besar."
+          </div>
+        </div>
+      </div>
+
+      <div class="panel ai-promo">
+        <div>
+          <span class="eyebrow">YOUR PERSONAL AI</span>
+          <h2>Punya cerita hari ini?</h2>
+          <p>Tempat bercerita, berdiskusi, dan menyusun langkah perubahan diri.</p>
+          <button class="primary-btn" data-go="companion">Ngobrol dengan AI →</button>
+        </div>
+        <div class="ai-icon">✧</div>
+      </div>
+    </section>
+
+    <!-- CHALLENGE -->
+    <section id="challenge" class="page">
+      <div class="panel">
+        <span class="eyebrow">DAILY MISSIONS</span>
+        <h2>Tantangan Hari Ini ⚡</h2>
+        <p class="muted">Selesaikan aktivitas positifmu dan kumpulkan XP.</p>
+        <div id="tasks"></div>
+        <button class="primary-btn" id="completeTasks">Simpan perkembangan</button>
+        <p id="taskMessage" class="muted"></p>
+      </div>
+    </section>
+
+    <!-- LEARNING -->
+    <section id="learning" class="page">
+      <div class="panel">
+        <span class="eyebrow">PERSONAL ACADEMY</span>
+        <h2>Akademi Komputer 📚</h2>
+        <p class="muted">Belajar dari dasar sampai mampu membuat proyek sendiri.</p>
+        <div id="lessons"></div>
+      </div>
+    </section>
+
+    <!-- PMO -->
+    <section id="pmo" class="page">
+      <div class="hero small-hero">
+        <span class="eyebrow">PERSONAL RECOVERY</span>
+        <h1>Bangun kendali<br>atas dirimu.</h1>
+        <p>Fokus pada kemajuan, bukan kesempurnaan.</p>
+      </div>
+      <div class="stats">
+        <div class="stat-card"><span>🔥</span><div class="number" id="pmoStreak">0</div><small>Hari konsisten</small></div>
+        <div class="stat-card"><span>📅</span><div class="number" id="pmoTotal">0</div><small>Hari tercatat</small></div>
+      </div>
+      <div class="panel">
+        <h2>Catatan hari ini</h2>
+        <p class="muted">Apakah hari ini kamu berhasil menjaga komitmenmu?</p>
+        <button class="primary-btn" id="recordPMO">✓ Ya, hari ini berhasil</button>
+        <p id="pmoMessage" class="muted"></p>
+        <p class="muted">Jika mengalami kemunduran, jangan menghukum diri sendiri. Kenali pemicunya dan mulai kembali.</p>
+      </div>
+    </section>
+
+    <!-- AI COMPANION -->
+    <section id="companion" class="page">
+      <div class="panel chat-panel">
+        <span class="eyebrow">MYBETTER INTELLIGENCE</span>
+        <div class="chat-heading">
+          <div class="ai-icon small-icon">✧</div>
+          <div>
+            <h2>MyBetter AI</h2>
+            <small class="muted">Teman cerita dan pendamping perkembanganmu</small>
+          </div>
+        </div>
+
+        <div class="chatbox" id="chat">
+          <div class="message">
+            Hai! 👋 Aku MyBetter AI. Kamu bisa bercerita, bertanya, atau membahas apa pun di sini. Bagaimana harimu?
+          </div>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" placeholder="Ceritakan sesuatu..." autocomplete="off">
+          <button class="primary-btn" type="submit">Kirim ↑</button>
+        </form>
+        <p class="muted chat-note">Versi ini masih menggunakan balasan demo. Koneksi AI sungguhan akan kita siapkan melalui server yang aman.</p>
+      </div>
+    </section>
+
+    <!-- JOURNAL -->
+    <section id="journal" class="page">
+      <div class="panel">
+        <span class="eyebrow">PRIVATE JOURNAL</span>
+        <h2>Jurnal Pribadi ✍️</h2>
+        <p class="muted">Tuliskan apa yang kamu rasakan dan ingin perbaiki.</p>
+        <textarea id="journalText" placeholder="Hari ini aku belajar bahwa..."></textarea>
+        <button class="primary-btn" id="saveJournal">Simpan jurnal</button>
+        <div id="journalList"></div>
+      </div>
+    </section>
+
+    <!-- TRANSFORMATION -->
+    <section id="transform" class="page">
+      <div class="hero small-hero">
+        <span class="eyebrow">30 DAYS OF GROWTH</span>
+        <h1>My Transformation 📸</h1>
+        <p>Dokumentasikan perjalananmu dan lihat kembali perkembanganmu setiap bulan.</p>
+      </div>
+      <div class="panel">
+        <h2>Selfie harian</h2>
+        <p class="muted">Usahakan pencahayaan dan posisi foto tetap sama.</p>
+        <input type="file" id="photoInput" accept="image/*" capture="user">
+        <button class="primary-btn" id="savePhoto">Simpan foto hari ini</button>
+        <p id="photoMessage" class="muted"></p>
+      </div>
+      <div class="panel">
+        <h2>Galeri perjalanan</h2>
+        <div class="photo-grid" id="photoGallery"></div>
+        <button class="secondary-btn" id="showMemory">Lihat kilas balik 30 hari</button>
+        <div id="memory"></div>
+      </div>
+    </section>
+
+    <!-- REWARDS -->
+    <section id="rewards" class="page">
+      <div class="hero small-hero">
+        <span class="eyebrow">MYBETTER REWARDS</span>
+        <h1>Setiap usaha<br>punya nilai.</h1>
+        <p>Kumpulkan XP dari kegiatan positifmu.</p>
+      </div>
+      <div class="stats">
+        <div class="stat-card"><span>⚡</span><div class="number" id="rewardXP">0</div><small>Total XP</small></div>
+        <div class="stat-card"><span>⭐</span><div class="number" id="level">1</div><small>Level saat ini</small></div>
+      </div>
+      <div class="panel">
+        <h3>Perjalanan level</h3>
+        <div class="progress"><span id="levelProgress"></span></div>
+        <p id="levelText" class="muted"></p>
+      </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section id="stats" class="page">
+      <div class="panel">
+        <span class="eyebrow">YOUR PROGRESS</span>
+        <h2>Statistik Perkembangan 📊</h2>
+        <div class="stats">
+          <div class="stat-card"><span>⚡</span><div class="number" id="statXP">0</div><small>XP</small></div>
+          <div class="stat-card"><span>📸</span><div class="number" id="statPhotos">0</div><small>Foto</small></div>
+          <div class="stat-card"><span>📖</span><div class="number" id="statLessons">0</div><small>Pelajaran</small></div>
+          <div class="stat-card"><span>🔥</span><div class="number" id="statStreak">0</div><small>Hari konsisten</small></div>
+        </div>
+        <button class="secondary-btn" data-go="transform">Lihat perjalanan foto</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<nav class="bottom-nav">
+  <button data-page="dashboard">⌂<span>Home</span></button>
+  <button data-page="challenge">⚡<span>Tugas</span></button>
+  <button data-page="companion">✧<span>AI</span></button>
+  <button data-page="transform">📸<span>Foto</span></button>
+  <button data-page="journal">✎<span>Jurnal</span></button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
