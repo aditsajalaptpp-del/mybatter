@@ -6,14 +6,21 @@ import { GoogleGenAI } from "@google/genai";
 dotenv.config();
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.static("."));
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY
+app.get("/api/health", (req, res) => {
+  res.json({
+    status: "ok",
+    message: "MYBETTER server berjalan."
+  });
 });
+
+const ai = process.env.GEMINI_API_KEY
+  ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
+  : null;
 
 app.post("/api/chat", async (req, res) => {
   try {
@@ -25,10 +32,14 @@ app.post("/api/chat", async (req, res) => {
       });
     }
 
-    console.log("Pesan masuk:", message);
+    if (!ai) {
+      return res.status(503).json({
+        error: "API Key Gemini belum dipasang."
+      });
+    }
 
     const result = await ai.models.generateContent({
-      model: "gemini-3.8-flash",
+      model: "gemini-3-flash",
       contents: message,
       config: {
         systemInstruction: `
@@ -43,8 +54,6 @@ Bantu pengguna memperbaiki diri sedikit demi sedikit.
       }
     });
 
-    console.log("AI selesai membalas.");
-
     res.json({
       reply: result.text || "Maaf, aku belum bisa menjawab."
     });
@@ -53,7 +62,7 @@ Bantu pengguna memperbaiki diri sedikit demi sedikit.
     console.error("GEMINI ERROR:", error);
 
     res.status(500).json({
-      error: "AI bermasalah: " + error.message
+      error: "AI sedang bermasalah."
     });
   }
 });
